@@ -1,4 +1,36 @@
 @import 'tailwindcss';
+@import '@gravity-ui/uikit/styles/styles.css' layer(components);
+
+@font-face {
+  font-family: 'Inter:Regular';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter:Medium';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --color-glass-accent: #b0a5ea;
+  --color-glass-edge: #5f5f6b;
+  --color-glass-ink: #fff;
+  --color-glass-secondary: #dfdceb;
+  --color-glass-base: #0b0b15;
+  --color-glass-mid: #181825;
+  --color-glass-violet: #655e88;
+  --text-note: 13px;
+  --text-note--line-height: 18px;
+  --radius-glass: clamp(13px, 1.23vw, 20px);
+  --radius-workspace: clamp(24px, 2.45vw, 40px);
+  --ease-glass: cubic-bezier(.42, 0, 1, 1);
+}
 
 @layer base {
   html {
@@ -6,8 +38,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+  :where(a, button, input, select, textarea, summary, [contenteditable], [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-glass-accent);
     outline-offset: 2px;
   }
 
@@ -22,3 +54,192 @@
     }
   }
 }
+
+@layer utilities {
+  .work-theme {
+    --g-text-body-font-family: 'Inter:Regular', Inter, sans-serif;
+    --g-text-header-font-family: 'Inter:Medium', Inter, sans-serif;
+    --g-color-text-primary: var(--color-glass-ink);
+    --g-color-text-secondary: var(--color-glass-secondary);
+    --g-color-base-background: var(--color-glass-base);
+    --g-color-line-generic: color-mix(in srgb, var(--color-glass-edge) 78%, transparent);
+    --g-color-base-brand: var(--color-glass-accent);
+    --g-color-base-brand-hover: #c9befc;
+    --g-color-text-brand-contrast: var(--color-glass-base);
+    --g-color-line-focus: var(--color-glass-accent);
+    --glass-fill: rgb(33 32 48 / .61);
+    --glass-border: color-mix(in srgb, var(--color-glass-edge) 82%, transparent);
+  }
+
+  .workspace {
+    grid-template-columns: clamp(44px, 4.9vw, 80px) minmax(0, 1fr);
+    grid-template-rows: clamp(44px, 4.34vw, 71px) minmax(0, 1fr);
+    column-gap: clamp(8px, 1.27vw, 21px);
+    padding-inline-end: clamp(12px, 1.65vw, 27px);
+    padding-block-end: clamp(24px, 2.64vw, 43px);
+    background: radial-gradient(ellipse 32% 42% at 104% 102%, var(--color-glass-violet), #212032 52%, var(--color-glass-base) 83%);
+    color: var(--color-glass-ink);
+    font-family: 'Inter:Regular', Inter, sans-serif;
+  }
+
+  .workspace-header { grid-column: 1 / -1; padding-inline: 3px clamp(6px, 1.6vw, 26px); }
+  .glass-rail { padding-inline: clamp(2px, .52vw, 9px); }
+  .glass-panel {
+    border: 1px solid var(--glass-border);
+    background: var(--glass-fill);
+    box-shadow: inset 0 1px rgb(255 255 255 / .045), 0 1px 5px rgb(0 0 0 / .15);
+    backdrop-filter: blur(20px) saturate(135%);
+  }
+
+  .dashboard {
+    gap: clamp(10px, 1.12vw, 18px);
+    border-radius: var(--radius-workspace);
+    border-color: rgb(174 165 234 / .10);
+    padding: clamp(22px, 2.74vw, 45px) clamp(22px, 3.48vw, 57px) clamp(16px, 1.78vw, 29px) clamp(18px, 2.3vw, 38px);
+    background: linear-gradient(135deg, rgb(33 32 48 / .57) 80%, rgb(49 46 70 / .76));
+  }
+
+  .glass-card {
+    --g-card-border-radius: var(--radius-glass);
+    --g-card-border-color: var(--glass-border);
+    --g-card-background-color: rgb(19 18 30 / .23);
+    --g-card-box-shadow: inset 0 1px rgb(255 255 255 / .045), 0 1px 5px rgb(0 0 0 / .15);
+  }
+  .overview { gap: clamp(14px, 2.45vw, 40px); }
+  .overview-card { min-height: clamp(98px, 9.6vw, 157px); }
+  .tile-title {
+    padding: clamp(8px, .94vw, 16px) clamp(10px, 1.1vw, 18px);
+    border-bottom: 1px solid var(--glass-border);
+    background: linear-gradient(95deg, var(--color-glass-mid), var(--color-glass-base) 48%, var(--color-glass-violet));
+    font: 400 clamp(15px, 1.3vw, 18px)/1.15 'Inter:Regular', Inter, sans-serif;
+  }
+
+  .work-theme .tile-action {
+    --g-button-font-size: 15px;
+    --g-button-height: 44px;
+    margin-inline-start: .25rem;
+    min-height: 44px;
+    font: 400 15px/18px 'Inter:Regular', Inter, sans-serif;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .middle-row { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: clamp(12px, 1.53vw, 25px); }
+  .metrics { gap: clamp(10px, 1.9vw, 32px); }
+  .metric-path { font: 400 13px/18px 'Inter:Regular', Inter, sans-serif; }
+  .metric-path .g-breadcrumbs__item { min-width: 0; }
+  .metric-path .g-breadcrumbs__item a { white-space: normal; }
+  .metric-number { font: 500 24px/28px 'Inter:Medium', Inter, sans-serif; }
+  .metric-bars, .metric-ring {
+    width: clamp(32px, 3.063vw, 50px);
+    height: clamp(32px, 3.063vw, 50px);
+  }
+  .metric-bars { gap: clamp(2px, .18vw, 3px); }
+  .metric-bars span { flex: 1; height: 60%; border-radius: 3px; background: var(--color-glass-accent); }
+  .metric-bars span[data-high='1'] { height: 100%; }
+  .metric-ring { --art-scale: clamp(.64, calc(100vw / 1635px), 1); }
+  .metric-ring img { grid-area: 1 / 1; transform: scale(var(--art-scale)); position: absolute; }
+
+  .work-theme .glass-icon {
+    --g-button-height: 44px;
+    --g-button-padding: 0;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    flex-shrink: 0;
+    isolation: isolate;
+  }
+  .work-theme .glass-icon img { position: relative; }
+  .g-button.tile-action .g-button__text { padding-inline: .65rem; }
+  .rail-stack .glass-icon { --g-button-border-radius: 99px; }
+  .rail-stack .avatar-control img { border-radius: 50%; box-shadow: 0 0 0 1px var(--glass-border); }
+  .add-control .g-button__text::before,
+  .quick-control .g-button__text::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 8px;
+    background: rgb(102 96 137 / .24);
+    border: 1px solid rgb(176 165 234 / .14);
+  }
+  .add-control .g-button__text::before { border-radius: 50%; background: rgb(153 143 203 / .6); }
+  .format-group + .format-group::before { content: ''; width: 1px; height: 14px; background: var(--glass-border); }
+  .format-bar .glass-icon { min-inline-size: 30px; }
+  .format-bar .format-dropdown { min-inline-size: 38px; }
+  .format-arrow { order: 1; margin-inline-start: -.38rem; }
+  .message-editor { font-family: 'Inter:Regular', Inter, sans-serif; outline-offset: -2px; }
+  .message-editor ul { list-style: disc inside; }
+  .audience-control, .send-control { --g-button-height: 44px; --g-button-padding: 8px; min-height: 44px; min-width: 44px; }
+  .send-control .g-button__text {
+    min-height: 28px;
+    padding-inline: .65rem;
+    border-radius: 7px;
+    border: 1px solid var(--glass-border);
+    background: rgb(176 165 234 / .18);
+  }
+  .work-theme .send-control { --g-button-text-color-disabled: var(--color-glass-secondary); }
+
+  .activity-card {
+    min-height: clamp(194px, 19.15vw, 313px);
+    flex: 1 0 auto;
+    background: linear-gradient(179.6deg, rgb(24 24 37 / .2) 1.76%, rgb(11 11 21 / .2) 49.93%, rgb(101 94 136 / .20) 98.41%);
+  }
+  .activity-caption { inset-inline-start: 1.86%; top: max(7px, 4.15%); font-size: 15px; line-height: 18px; }
+  .axis-label { color: var(--color-glass-secondary); font: 400 10px/normal Helvetica, Arial, sans-serif; }
+  .request-bar { margin-block-start: 1px; width: min(100%, clamp(360px, 31vw, 506px)); padding-inline-end: .6rem; background: rgb(17 16 28 / .36); }
+  .request-control .g-text-input__control::placeholder { color: var(--color-glass-secondary); }
+  .search-control { width: clamp(140px, 14.75vw, 241px); }
+  .search-control, .request-control {
+    --g-text-input-border-radius: 999px;
+    --g-text-input-background-color: rgb(33 32 48 / .25);
+    --g-text-input-border-color: var(--glass-border);
+    --g-text-input-border-color-hover: var(--color-glass-accent);
+  }
+  .search-control .glass-icon, .request-control .glass-icon { align-self: center; }
+  .search-results { --g-card-background-color: #242035; }
+  .search-results .g-button { min-height: 44px; }
+  .status-pill { font-size: 14px; color: var(--color-glass-secondary); text-align: center; }
+  .glass-dialog .g-dialog__content { background: #242035; border: 1px solid var(--glass-border); }
+
+  @media (max-width: 1050px) {
+    .metric-path .g-breadcrumbs__item { font-size: 13px; }
+    .metrics .glass-card { padding-inline: .7rem; }
+    .metrics .metric-edit { min-inline-size: 34px; }
+    .metric-number { font-size: 22px; }
+  }
+
+  @media (max-width: 900px) {
+    .middle-row { grid-template-columns: minmax(0, 1fr); }
+    .metric-path .g-breadcrumbs__item { font-size: 14px; }
+  }
+
+  @media (max-width: 767px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); padding-inline: .75rem; row-gap: .65rem; }
+    .workspace-header, .glass-rail { padding-inline: 0; }
+    .rail-stack { flex-wrap: wrap; }
+    .dashboard { padding: 1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .workspace-header { gap: .25rem; }
+    .format-bar .glass-icon { min-inline-size: 38px; }
+    .request-control { flex-basis: 100%; }
+    .request-bar { border-radius: var(--radius-glass); }
+    .metrics { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+/* UIKit ships its component rules unlayered. These align custom icon slots
+   and keep pill controls tall enough for both touch and keyboard focus. */
+.work-theme .g-button::before { transition-timing-function: var(--ease-glass); }
+.g-button:is(.tile-action, .glass-icon, .audience-control, .send-control) .g-button__text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .3rem;
+  margin-inline: 0;
+  line-height: 1.25;
+}
+.g-button.tile-action .g-button__text { white-space: normal; }
+.g-text-input.search-control { width: clamp(140px, 14.75vw, 241px); }
+:is(.search-control, .request-control) .g-text-input__content { align-items: center; min-height: 44px; }

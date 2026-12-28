@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1247.96" height="224" viewBox="0 0 1247.96 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="X Axis">
+<path id="Grid" d="M0.5 5.81818V224" stroke="#5F5F6B"/>
+<path id="Grid_2" d="M310.137 7.75758L309.637 7.75832L309.984 223.59L310.484 223.589L310.984 223.589L310.637 7.75683L310.137 7.75758Z" fill="#5F5F6B"/>
+<path id="Grid_3" d="M623.809 6.78788L623.309 6.78825L623.482 223.59L623.982 223.589L624.482 223.589L624.309 6.78751L623.809 6.78788Z" fill="#5F5F6B"/>
+<path id="Grid_4" d="M933.446 6.78788L932.946 6.78899L933.466 223.591L933.966 223.589L934.466 223.588L933.946 6.78677L933.446 6.78788Z" fill="#5F5F6B"/>
+<path id="Grid_5" d="M1247.46 0V223.589" stroke="#5F5F6B"/>
+</g>
+</svg>
